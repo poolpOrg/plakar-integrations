@@ -53,6 +53,15 @@ func TestInitiatorAgainstTgt(t *testing.T) {
 	if out, err := exec.CommandContext(ctx, "docker", "info").CombinedOutput(); err != nil {
 		t.Skipf("docker not usable (%v); skipping iSCSI round-trip test:\n%s", err, out)
 	}
+	// The test runs a Linux tgt image, so it needs a Linux Docker daemon. On a
+	// Windows runner the daemon defaults to Windows containers and cannot run
+	// the golang:bookworm image (docker run exits 125). Skip unless the daemon
+	// reports OSType=linux rather than failing there.
+	osType, err := exec.CommandContext(ctx, "docker", "info", "--format", "{{.OSType}}").Output()
+	if err != nil || strings.TrimSpace(string(osType)) != "linux" {
+		t.Skipf("docker daemon is not running Linux containers (OSType=%q); skipping iSCSI round-trip test",
+			strings.TrimSpace(string(osType)))
+	}
 
 	moduleDir, err := os.Getwd()
 	if err != nil {
