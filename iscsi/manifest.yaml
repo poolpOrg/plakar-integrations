@@ -1,0 +1,23 @@
+name: iscsi
+display_name: iSCSI
+description: Integration providing import and export of block-level iSCSI LUNs into and from a Kloset repository, speaking iSCSI directly over TCP with no kernel initiator or agent.
+homepage: https://github.com/PlakarKorp/integrations/tree/main/iscsi
+license: ISC
+api_version: v1.1.0
+tier: official
+contact: mailto:help@plakar.io
+connectors:
+- type: importer
+  executable: iscsi-importer
+  homepage: https://github.com/PlakarKorp/integrations/tree/main/iscsi
+  license: ISC
+  protocols: [iscsi]
+  validator: ./importer/schema.json
+  class: block-storage
+- type: exporter
+  executable: iscsi-exporter
+  homepage: https://github.com/PlakarKorp/integrations/tree/main/iscsi
+  license: ISC
+  protocols: [iscsi]
+  validator: ./exporter/schema.json
+  class: block-storage

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plakar iSCSI Exporter Connector Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "location"
+  ],
+  "properties": {
+    "location": {
+      "type": "string",
+      "minLength": 1,
+      "description": "iSCSI location URI: iscsi://<host>[:3260]/<target-iqn>[/<lun>]",
+      "pattern": "^iscsi://[^/]+/[^/]+.*$"
+    },
+    "chap_user": {
+      "type": "string",
+      "minLength": 1,
+      "description": "CHAP username (target authenticates the initiator)"
+    },
+    "chap_secret": {
+      "type": "string",
+      "minLength": 1,
+      "description": "CHAP secret (prefer chap_secret_env so it is not stored in config)"
+    },
+    "chap_secret_env": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Environment variable holding the CHAP secret (default ISCSI_CHAP_SECRET)"
+    },
+    "chap_mutual_secret": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Mutual-CHAP secret the target must prove it knows (prefer chap_mutual_secret_env)"
+    },
+    "chap_mutual_secret_env": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Environment variable holding the mutual-CHAP secret (default ISCSI_CHAP_MUTUAL_SECRET)"
+    },
+    "use_tls": {
+      "type": "boolean",
+      "default": false,
+      "description": "Wrap the connection in TLS (requires a TLS-capable target; untested)"
+    },
+    "tls_insecure_no_verify": {
+      "type": "boolean",
+      "default": false,
+      "description": "Skip TLS certificate verification (dangerous; testing only)"
+    },
+    "header_digest": {
+      "type": "boolean",
+      "default": false,
+      "description": "Offer CRC32C header digests during login (target may decline)"
+    },
+    "data_digest": {
+      "type": "boolean",
+      "default": false,
+      "description": "Offer CRC32C data digests during login (target may decline)"
+    }
+  }
+}
