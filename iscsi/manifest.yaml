@@ -4,8 +4,8 @@ description: Integration providing import and export of block-level iSCSI LUNs i
 homepage: https://github.com/poolpOrg/plakar-integrations/tree/main/iscsi
 license: ISC
 api_version: v1.1.0
-tier: official
-contact: mailto:help@plakar.io
+tier: third-party
+contact: mailto:gilles@poolp.org
 connectors:
 - type: importer
   executable: iscsi-importer
