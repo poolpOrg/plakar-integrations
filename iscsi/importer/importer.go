@@ -39,8 +39,8 @@ import (
 	integration "github.com/PlakarKorp/integration-sdk"
 	"github.com/PlakarKorp/integration-sdk/location"
 
-	"github.com/PlakarKorp/integrations/iscsi/common"
-	"github.com/PlakarKorp/integrations/iscsi/initiator"
+	"github.com/poolpOrg/plakar-integrations/iscsi/common"
+	"github.com/poolpOrg/plakar-integrations/iscsi/initiator"
 )
 
 type Importer struct {

@@ -39,8 +39,8 @@ import (
 	"github.com/PlakarKorp/integration-sdk/location"
 	"golang.org/x/sync/errgroup"
 
-	"github.com/PlakarKorp/integrations/iscsi/common"
-	"github.com/PlakarKorp/integrations/iscsi/initiator"
+	"github.com/poolpOrg/plakar-integrations/iscsi/common"
+	"github.com/poolpOrg/plakar-integrations/iscsi/initiator"
 )
 
 type Exporter struct {

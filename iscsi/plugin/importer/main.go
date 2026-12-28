@@ -4,7 +4,7 @@ import (
 	"os"
 
 	"github.com/PlakarKorp/integration-sdk/server"
-	"github.com/PlakarKorp/integrations/iscsi/importer"
+	"github.com/poolpOrg/plakar-integrations/iscsi/importer"
 )
 
 func main() {

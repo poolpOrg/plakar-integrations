@@ -26,7 +26,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/PlakarKorp/integrations/iscsi/initiator"
+	"github.com/poolpOrg/plakar-integrations/iscsi/initiator"
 )
 
 // ExtentSize is the granularity at which a LUN is sliced into records: 1 GiB.

@@ -1,4 +1,4 @@
-module github.com/PlakarKorp/integrations/iscsi
+module github.com/poolpOrg/plakar-integrations/iscsi
 
 go 1.26.10
 
